@@ -11,4 +11,6 @@
 
 # QA
 
-テスト・検証関連は [QA](QA) ページ参照
+ビルドを作成したら最低限 Google 検索、適当なサイトを数件表示程度行った上で、必要に応じてサンプルコンテンツの表示テストやベンチマークによる負荷テストを実施する。対象となるページのサンプルは Gecko Embedded Wiki の QA ページを参照:
+
+https://github.com/webdino/gecko-embedded/wiki/QA 
