@@ -21,6 +21,8 @@ https://github.com/webdino/gecko-embedded/wiki/QA
 - Backspace キーで前のページに戻ります
 
 # 制限事項
+Amethyst はブラウザアプリケーションでは無く、HMI インターフェイス表示用に Web コンテンツを単体で読み込んで表示する以外の機能についてはサポートしていません。Firefox のビルドから最小限の差分とするために残っているブラウザ的な機能はありますがサポート外です。
+
 - マルチウィンドウ・マルチタブ機能をサポートしてない
   - `window.open()` はサポートしない
   - `<a href="..." target="_blank">` のような target 付きリンクはサポートしない
