@@ -1,7 +1,7 @@
 # Amethyst でのリモートデバッグ
 
 ## ボード側での事前準備
-コンソールから `firefox about:config` のように起動して内部設定編集画面を開くか、プロファイルディレクトリ (`/home/root/.mozilla/firefox/xxxxxxxx.default/`) の `prefs.js` で次の設定をしてください。
+コンソールから `firefox about:config` のように起動して内部設定編集画面を開くか、プロファイルディレクトリ (`/home/root/.mozilla/firefox/xxxxxxxx.default/`) の `prefs.js` をエディタで開いて次の設定値を書き込んでください。
 
 ```
 // ネットワーク越しのリモートデバッグを許可
@@ -26,8 +26,10 @@ user_pref("devtools.debugger.prompt-connection", false);
 
 ## デバッグ手順
 - 実機側の IP アドレスを `ip addr` コマンドで確認してメモしておく
-- 実機側を `firefox http://urls.jp/gemqa -start-debugger-server` のように引数付きで起動
+- 実機側を `firefox --start-debugger-server` のように引数付きで起動
   - ウィンドウが開く前にコンソールに `Started debugger server on 6000` と表示されることを確認
+  - このメッセージが表示されない場合は `prefs.js` の設定やコマンドライン引数を再確認してください
+  - URL を指定して開きたい場合は `firefox http://example.jp/ --start-debugger-server` のようにコマンドラインで URL を指定してください。
 - PC 側の Firefox 60 をデバッグ用プロファイルで起動し、「ウェブ開発」 → 「接続...」メニューを開く
   - 「ホスト」に先ほどメモした実機の IP アドレスを、「ポート」には `6000` (デフォルト) を設定して「接続」ボタンをクリック
 - 「利用可能なリモートのプロセス」の「メインプロセス」を選択して接続
