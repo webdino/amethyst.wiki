@@ -35,14 +35,17 @@ user_pref("devtools.debugger.prompt-connection", false);
 - 「利用可能なリモートのプロセス」の「メインプロセス」を選択して接続
 - コンソールタブを選択し、「出力を絞り込み」バーや「永続ログ」ボタンが表示されることを確認
   - リモートデバッグは安定性が不十分で、何らかの問題で正常接続されない場合にこれらのメニューが表示されないことがあります
-- リモートデバッグウィンドウが開いたら右上のフレーム選択ボタンをクリックして `chrome://browser/content/browser.xul` からもう一つの、現在開いている URL を選択する
-- 暫く待つと `Webconsole context has changed` とコンソールに表示される
+- リモートデバッグウィンドウが開いたら右上のデバッグ対象フレーム選択ボタンをクリックし、 `chrome://browser/content/browser.xul` (ブラウザコンテキスト) となっているものを現在 Amethyst WebViewer で開いている URL (コンテンツコンテキスト) に切り替える
+  - 切替前に右上の「永続ログ」にチェックを入れている場合、数秒後に `https://example.com/ に移動しました` と表示されます。永続ログをオフにしている場合、コンテキスト切替時にコンソールがクリアされます。
+- インスペクターやデバッガータブに接続して数秒後に DOM やソースが表示されることを確認してください。
+  - 暫く待っても表示されない場合、リモートデバッグ接続に何らかの問題がある場合があります。PC 側の Firefox を一度終了させてから再度接続してみてください。
 - お疲れ様！ 以降は PC の Firefox で普段デバッグしているときと同様にデバッグできます！
 
 ## リファレンス
 
 - MDN web docs
   - [デスクトップ版 Firefox のデバッグを行う](https://developer.mozilla.org/ja/docs/Tools/Remote_Debugging/Debugging_Firefox_Desktop)
+  - [iframe での作業](https://developer.mozilla.org/ja/docs/Tools/Working_with_iframes)
 - [Mozilla リリースビルド配付サーバ](https://ftp.mozilla.org/pub/firefox/releases/)
   - [Firefox 60.7.0 ESR ビルド](https://ftp.mozilla.org/pub/firefox/releases/60.7.0esr/)
 - Firefox Support
