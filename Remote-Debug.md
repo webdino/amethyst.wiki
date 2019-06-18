@@ -37,3 +37,11 @@ user_pref("devtools.debugger.prompt-connection", false);
 - 暫く待つと `Webconsole context has changed` とコンソールに表示される
 - お疲れ様！ 以降は PC の Firefox で普段デバッグしているときと同様にデバッグできます！
 
+## リファレンス
+
+- MDN web docs
+  - [デスクトップ版 Firefox のデバッグを行う](https://developer.mozilla.org/ja/docs/Tools/Remote_Debugging/Debugging_Firefox_Desktop)
+- [Mozilla リリースビルド配付サーバ](https://ftp.mozilla.org/pub/firefox/releases/)
+  - [Firefox 60.7.0 ESR ビルド](https://ftp.mozilla.org/pub/firefox/releases/60.7.0esr/)
+- Firefox Support
+  - [Firefox のプロファイルマネージャ](https://support.mozilla.org/ja/kb/profile-manager-create-and-remove-firefox-profiles)
