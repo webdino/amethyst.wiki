@@ -1,0 +1,19 @@
+# WebRTC の使い方
+Amethyst では Firefox 通常の UI を搭載しておらず、許可ダイアログやポップアップを利用する UI は動作しない。典型的には Geolocation API や WebRTC など利用者の許可を確認して動作する API がそのままでは利用できないが、事前に特定のドメインに対しての許可 permission を設定しておくことでこれらの API も利用可能とできる。
+
+## Firefox のパーミッション管理
+サイト毎の設定は API パーミッションや Cookie 設定などすべてプロファイルディレクトリ `/home/root/.mozilla/firefox/xxxxxxxx.default/` 配下の `permissions.sqlite` という SQLite DB に記録されている。この sqlite の `moz_perms` テーブルに許可設定を追記することで、Firefox は WebRTC などをユーザ確認無しで利用可能となる。例えば mozilla.github.io で WebRTC (getUserMedia) のビデオカメラ利用許可を記憶している場合は `type` = `camera`, `permission` = 1, `expireTime` = 0 な行が記録されている。
+
+```sql
+SELECT * FROM moz_perms WHERE type = 'camera'
+# id    origin    type    permission    expireType    expireTime    modificationTime
+# 1    2145    https://mozilla.github.io    camera    1    0    0    1560835066806
+```
+
+## サイトのパーミッション付与
+Firefox ブラウザであればパーミッションの確認ダイアログで次回以降確認しないチェックを入れて許可をすればそのドメインでは次から確認されない。但し、カメラのデバイス ID を指定していないコードの場合、検出されるデバイスリストの最初のものを使おうとしてエラーとなるため、接続するデバイスの ID を constraints で指定して getUserMedia を使うコードを書く必要がある。
+
+- getUserMedia https://developer.mozilla.org/ja/docs/Web/API/MediaDevices/getUserMedia
+  - カメラ映像の取得。カメラの選択は costraint を引数で指定する
+- enumerateDevices https://developer.mozilla.org/ja/docs/Web/API/MediaDevices/enumerateDevices
+  - 利用可能なデバイスリストの取得
