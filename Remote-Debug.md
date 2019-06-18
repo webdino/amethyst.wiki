@@ -26,7 +26,7 @@ user_pref("devtools.debugger.prompt-connection", false);
 
 ## デバッグ手順
 - 実機側の IP アドレスを `ip addr` コマンドで確認してメモしておく
-- 実機側を `firefox http://urls.jp/gemqa -start-debugger-serve` のように引数付きで起動
+- 実機側を `firefox http://urls.jp/gemqa -start-debugger-server` のように引数付きで起動
   - ウィンドウが開く前にコンソールに `Started debugger server on 6000` と表示されることを確認
 - PC 側の Firefox 60 をデバッグ用プロファイルで起動し、「ウェブ開発」 → 「接続...」メニューを開く
   - 「ホスト」に先ほどメモした実機の IP アドレスを、「ポート」には `6000` (デフォルト) を設定して「接続」ボタンをクリック
