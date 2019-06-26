@@ -2,7 +2,7 @@
 Amethyst では Firefox 通常の UI を搭載しておらず、許可ダイアログやポップアップを利用する UI は動作しない。典型的には Geolocation API や WebRTC など利用者の許可を確認して動作する API がそのままでは利用できないが、事前に特定のドメインに対しての許可 permission を設定しておくことでこれらの API も利用可能とできる。
 
 ## Firefox のパーミッション管理
-サイト毎の設定は API パーミッションや Cookie 設定などすべてプロファイルディレクトリ `/home/root/.renesas electronics corporation/webviewer/xxxxxxxx.default/` 配下の `permissions.sqlite` という SQLite DB に記録されている。この sqlite の `moz_perms` テーブルに許可設定を追記することで、Firefox は WebRTC などをユーザ確認無しで利用可能となる。例えば mozilla.github.io で WebRTC (getUserMedia) のビデオカメラ利用許可を記憶している場合は `type` = `camera`, `permission` = 1, `expireTime` = 0 な行が記録されている。
+サイト毎の設定は API パーミッションや Cookie 設定などすべてプロファイルディレクトリ ( `/home/root/.renesas electronics corporation/webviewer/xxxxxxxx.default/` など) 配下の `permissions.sqlite` という SQLite DB に記録されている。この sqlite の `moz_perms` テーブルに許可設定を追記することで、Firefox は WebRTC などをユーザ確認無しで利用可能となる。例えば mozilla.github.io で WebRTC (getUserMedia) のビデオカメラ利用許可を記憶している場合は `type` = `camera`, `permission` = 1, `expireTime` = 0 な行が記録されている。
 
 ```sql
 SELECT * FROM moz_perms WHERE type = 'camera'
