@@ -30,10 +30,8 @@ Amethyst は Web Viewer でありブラウザではないため、ブラウザ�
 ## Amethyst (Web/HTML Viewer) 限定の制限事項 (解消予定)
 現時点のビルドでは以下の制限があるが、これらについては解消できるよう開発していく方向で調整中。
 
-- WebRTC が利用できない
-  - Gecko の WebRTC 実装が一部 Firefox ブラウザの UI 部分の実装に依存しており、ブラウザの UI 部分を削除している Web Viewer では動作しない。Gecko 側の実装を変更することで WebRTC を (事前に許可するパーミッション設定を行ったサイトに対して) 利用可能なよう対応予定。
-  - 詳細は次の Issue を参照: https://github.com/webdino/amethyst/issues/36
-  - 参考: WebRTC パーミッション管理について: https://github.com/webdino/amethyst/wiki/WebRTC
-- フォームバリデーションによる送信防止が機能しない
-  - フォームバリデーション処理が動作しなくなっている。原因は調査中で、回避不能な問題ではない限り解消できるよう対応予定。
+- WebRTC は事前にそのドメインでの利用許可設定が必要
+  - WebRTC は利用者の許可を確認した上でカメラやマイクを利用するが、許可の確認パネルの表示機能は Firefox ブラウザの UI 実装に依存しており、ブラウザの UI 部分を削除している Web Viewer ではサポートしていない。実際組込で利用毎に許可を確認するケースもまずないため、事前に許可を設定済みのドメインでのみ使える形としている。
+  - 詳細はこちらのページを参照: https://github.com/webdino/amethyst/wiki/WebRTC
+- フォームバリデーションによるエラーメッセージ表示がされない
   - 詳細は次の Issue を参照: https://github.com/webdino/amethyst/issues/37
