@@ -2,12 +2,37 @@
 Amethyst では Firefox 通常の UI を搭載しておらず、許可ダイアログやポップアップを利用する UI は動作しない。典型的には Geolocation API や WebRTC など利用者の許可を確認して動作する API がそのままでは利用できないが、事前に特定のドメインに対しての許可 permission を設定しておくことでこれらの API も利用可能とできる。
 
 ## Firefox のパーミッション管理
+
 サイト毎の設定は API パーミッションや Cookie 設定などすべてプロファイルディレクトリ ( `/home/root/.renesas electronics corporation/webviewer/xxxxxxxx.default/` など) 配下の `permissions.sqlite` という SQLite DB に記録されている。この sqlite の `moz_perms` テーブルに許可設定を追記することで、Firefox は WebRTC などをユーザ確認無しで利用可能となる。例えば mozilla.github.io で WebRTC (getUserMedia) のビデオカメラ利用許可を記憶している場合は `type` = `camera`, `permission` = 1, `expireTime` = 0 な行が記録されている。
 
 ```sql
 SELECT * FROM moz_perms WHERE type = 'camera'
 # id    origin    type    permission    expireType    expireTime    modificationTime
 # 1    2145    https://mozilla.github.io    camera    1    0    0    1560835066806
+```
+
+## カメラ・マイクの使用許可設定を追加する方法
+
+SQLite の CLIインターフェース sqlite3(1) を用いて permissions.sqlite のテーブルにレコードを追加することができます。
+
+以下の例では、 https://mozilla.github.io の使用許可設定を追加しています。
+
+### カメラを使用許可する場合の例
+
+```sh
+$ sqlite3 {パス名}/permissions.sqlite <<SQL_END
+insert into moz_perms (origin, type, permission, expireType, expireTime, modificationTime)
+  values ("https://mozilla.github.io", "camera", 1, 0, 0, 0);
+SQL_END
+```
+
+### マイクを使用許可する場合の例
+
+```sh
+$ sqlite3 {パス名}/permissions.sqlite <<SQL_END
+insert into moz_perms (origin, type, permission, expireType, expireTime, modificationTime)
+  values ("https://mozilla.github.io", "microphone", 1, 0, 0, 0);
+SQL_END
 ```
 
 ## サイトのパーミッション付与
