@@ -15,9 +15,11 @@ SELECT * FROM moz_perms WHERE type = 'camera'
 
 SQLite の CLIインターフェース sqlite3(1) を用いて permissions.sqlite のテーブルにレコードを追加することができます。
 
-以下の例では、 https://mozilla.github.io の使用許可設定を追加しています。
-
 ### カメラを使用許可する場合の例
+
+type に "camera" を指定して moz_perms テーブルにレーコードを追加します。
+
+以下のコマンドは、例として https://mozilla.github.io の使用許可設定を追加しています。
 
 ```sh
 $ sqlite3 {パス名}/permissions.sqlite <<SQL_END
@@ -27,6 +29,10 @@ SQL_END
 ```
 
 ### マイクを使用許可する場合の例
+
+type に "microphone" を指定して moz_perms テーブルにレーコードを追加します。
+
+以下のコマンドは、例として https://mozilla.github.io の使用許可設定を追加しています。
 
 ```sh
 $ sqlite3 {パス名}/permissions.sqlite <<SQL_END
