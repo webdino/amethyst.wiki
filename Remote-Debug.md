@@ -1,7 +1,7 @@
 # Amethyst でのリモートデバッグ
 
 ## ボード側での事前準備
-コンソールから `firefox about:config` のように起動して内部設定編集画面を開くか、プロファイルディレクトリ (`/home/root/.mozilla/firefox/xxxxxxxx.default/`) の `prefs.js` をエディタで開いて次の設定値を書き込んでください。
+コンソールから `firefox about:config` のように起動して内部設定編集画面を開くか、プロファイルディレクトリ (`/home/root/.renesas electronics corporation/webviewer/xxxxxxxx.default/`) の `prefs.js` をエディタで開いて次の設定値を書き込んでください。
 
 ```
 // ネットワーク越しのリモートデバッグを許可
