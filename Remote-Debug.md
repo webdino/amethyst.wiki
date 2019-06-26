@@ -1,7 +1,7 @@
 # Amethyst でのリモートデバッグ
 
 ## ボード側での事前準備
-コンソールから `firefox about:config` のように起動して内部設定編集画面を開くか、プロファイルディレクトリ (`/home/root/.renesas electronics corporation/webviewer/xxxxxxxx.default/`) の `prefs.js` をエディタで開いて次の設定値を書き込んでください。
+コンソールから `firefox about:config` のように起動して内部設定編集画面を開くか、プロファイルディレクトリ (`/home/root/.renesas electronics corporation/webviewer/xxxxxxxx.default/` など) の `prefs.js` をエディタで開いて次の設定値を書き込んでください。
 
 ```
 // ネットワーク越しのリモートデバッグを許可
@@ -9,6 +9,11 @@ user_pref("devtools.debugger.force-local", false);
 // リモートデバッガのアタッチ時に確認ダイアログを表示しない
 user_pref("devtools.debugger.prompt-connection", false);
 ```
+
+### プロファイルディレクトリ
+
+プロファイルディレクトリのパス名にはブランディング名が含まれます。
+例えば、 `${HOME}/.renesas electronics corporation/webviewer/` は、通常の Firefox の `${HOME}/.mozilla/firefox/` に相当します。
 
 ## PC 側での事前準備
 最新版 Firefox からでもリモートデバッグは可能だが、インスペクタなどいくつかの機能が動作しなくなるのでデバッグ対象とバージョンを合わせた Firefox を用意します。
