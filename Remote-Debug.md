@@ -46,6 +46,9 @@ user_pref("devtools.debugger.prompt-connection", false);
   - 暫く待っても表示されない場合、リモートデバッグ接続に何らかの問題がある場合があります。PC 側の Firefox を一度終了させてから再度接続してみてください。
 - お疲れ様！ 以降は PC の Firefox で普段デバッグしているときと同様にデバッグできます！
 
+## メモ
+[設定で更新を停止するのは Firefox 63 で終了](https://bugzilla.mozilla.org/show_bug.cgi?id=1420514) するので [Firefox 62 以降で導入された](https://bugzilla.mozilla.org/show_bug.cgi?id=1460082) では [グループポリシーによる設定](https://www.clear-code.com/blog/2018/5/12.html) などで対応する必要があることに注意。
+
 ## リファレンス
 
 - MDN web docs
