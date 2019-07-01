@@ -22,7 +22,7 @@ https://github.com/webdino/gecko-embedded/wiki/QA
 
 - Backspace キーで前のページに戻ります
 
-コマンドラインオプションには開く URL の指定を始め、一部 Firefox と同様のものが使えます。但し以下のもの以外は動作しないか利用を推奨しません。
+コマンドラインでは開く URL の指定を始め、[Firefox のコマンドラインオプション](https://developer.mozilla.org/ja/docs/Mozilla/Command_Line_Options) と一部同様のものが使えます。但し以下のもの以外は動作しないか利用を推奨できません。
 
 - `-url http://url.to/open`
   - `-url` を省略して URL だけを渡しても同じです。Firefox とは異なり複数 URL の指定はサポートしません。
