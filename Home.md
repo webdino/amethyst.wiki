@@ -22,6 +22,19 @@ https://github.com/webdino/gecko-embedded/wiki/QA
 
 - Backspace キーで前のページに戻ります
 
+コマンドラインオプションには開く URL の指定を始め、一部 Firefox と同様のものが使えます。但し以下のもの以外は動作しないか利用を推奨しません。
+
+- `-url http://url.to/open`
+  - `-url` を省略して URL だけを渡しても同じです。Firefox とは異なり複数 URL の指定はサポートしません。
+- `-start-debugger-server port`
+  - 指定したポート (省略時は 6000) でデバッガーサーバを起動します。
+- `-ProfileManager` または `-P` (プロファイル名指定無し)
+  - プロファイルマネージャを起動する。
+- `-P profileName` または `-profile path/to/profile`
+  - プロファイル名またはプロファイルディレクトリを指定して起動する
+- `-private`
+  - プライベートブラウジングモードで起動します。履歴などの情報を記録しないで利用したい場合に使えます。
+
 その他、[Tips ページ](Tips) も参考にしてください。
 
 # 制限事項
