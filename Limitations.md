@@ -35,7 +35,7 @@ Amethyst は Web Viewer でありブラウザではないため、ブラウザ�
     - 詳細はこちらのページを参照: https://github.com/webdino/amethyst/wiki/WebRTC
 
 
-## Amethyst (Web/HTML Viewer) 限定の制限事項またはバグ (解消予定)
+## Amethyst (Web/HTML Viewer) 限定の制限事項または既知の問題 (解消予定)
 現時点のビルドでは以下の制限があるが、これらについては解消できるよう開発していく方向で調整中。
 
 - ~~フォームバリデーションによるエラーメッセージ表示がされない~~
