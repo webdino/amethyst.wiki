@@ -1,23 +1,10 @@
-# スケジュール
+# Amethyst: Gecko-based WebViewer for embedded devides
 
-- 3月末: 仕様決定
-- 4月末: PoC 実装 - 想定する実装で進められそうなことを検証  
-  - 実機動作はまず Ebisu で確認、RZ/G2 はボードを受け取り次第
-- 5月末: Amethyst View FC - HTML ビューアとしての機能が一通り動作すること  
-  - 実機での問題があればそれを洗い出して対策を検討する
-- 6月末: Developer Release - 開発者向けの HTML ビューア実装・検証を終えて開発者向けビルドとして提供する
-- 8月中: プライバシー情報送信廃止の実装を完了
-- 9月末: リリース
+## about:amethyst
+Gecko (Firefox のブラウザエンジン) を組込環境で利用するには Firefox ブラウザビルドでは過剰な機能に伴ってパフォーマンス、メモリ使用量、外部サーバへの通信等の問題があるため、シンプルに単一 HTML を読み込める軽量ビルドが必要であり、そのサンプル実装をした物です。
 
-このスケジュールに沿った個別のタスクは各 issue のマイルストーンを参照。
+## 使い方
 
-# QA
-
-ビルドを作成したら最低限 Google 検索、適当なサイトを数件表示程度行った上で、必要に応じてサンプルコンテンツの表示テストやベンチマークによる負荷テストを実施する。対象となるページのサンプルは Gecko Embedded Wiki の QA ページを参照:
-
-https://github.com/webdino/gecko-embedded/wiki/QA 
-
-# 使い方
 基本的にはコマンドライン引数で指定した URL をフルスクリーンで読み込むだけで、UI は一切提供しない。例外は次の通り
 
 - Backspace キーで前のページに戻ります
@@ -37,10 +24,23 @@ https://github.com/webdino/gecko-embedded/wiki/QA
 
 その他、[Tips ページ](Tips) も参考にしてください。
 
-# 制限事項
+## 制限事項
+
 Amethyst はブラウザアプリケーションでは無く、HMI インターフェイス表示用に Web コンテンツを単体で読み込んで表示する以外の機能についてはサポートしていません。Firefox のビルドから最小限の差分とするために残っているブラウザ的な機能はありますがサポート外です。
 
 詳しくは [Limitations ページ](Limitations) を参照。
 
-# 開発手順
+## コンテンツ開発手順
+
 リモートデバッグで通常の Firefox でのコンテンツ開発時と同様に開発が可能。手順は [リモートデバッグページ](Remote-Debug) を参照。
+
+## How to Build
+
+リポジトリの Readme にパッチファイルの適用手順を記載しているのでそちらを使ってビルド。
+近日 webdino/meta-browser に Yocto ビルド用のレシピ一式として追加予定。
+
+## QA Test
+
+ビルドを作成したら最低限 Google 検索、適当なサイトを数件表示程度行った上で、必要に応じてサンプルコンテンツの表示テストやベンチマークによる負荷テストを実施する。対象となるページのサンプルは Gecko Embedded Wiki の QA ページを参照:
+
+https://github.com/webdino/gecko-embedded/wiki/QA 
