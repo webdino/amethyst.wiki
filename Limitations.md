@@ -1,5 +1,5 @@
 # 制限事項
-Amethyst ビルドの主な制限事項をまとめています。
+Amethyst (Web Viewer) ビルドの主な制限事項をまとめています。
 
 ## Gecko の制限事項
 Amethyst に限らない制限事項については Gecko Embedded Wiki のページを参照してください。
