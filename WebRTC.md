@@ -6,7 +6,7 @@ Amethyst では Firefox 通常の UI を搭載しておらず、許可確認ダ�
 
 ## Firefox のパーミッション管理
 
-サイト毎の設定は API パーミッションや Cookie 設定などすべてプロファイルディレクトリ ( `/home/root/.renesas/webviewer/xxxxxxxx.default/` など) 配下の `permissions.sqlite` という SQLite3 DB に記録されている。この sqlite の `moz_perms` テーブルに許可設定を追記することで、Firefox は WebRTC などをユーザ確認無しで利用可能となる。例えば mozilla.github.io で WebRTC (getUserMedia) のビデオカメラ利用許可を記憶している場合は `type` = `camera`, `permission` = 1, `expireTime` = 0 な行が記録されている。
+サイト毎の設定は API パーミッションや Cookie 設定などすべてプロファイルディレクトリ ( `/home/root/.renesas/webviewer/xxxxxxxx.default/` など) 配下の `permissions.sqlite` という SQLite3 DB に記録されている。この sqlite の `moz_perms` テーブルに許可設定を追記することで、Firefox は WebRTC などをユーザー確認無しで利用可能となる。例えば mozilla.github.io で WebRTC (getUserMedia) のビデオカメラ利用許可を記憶している場合は `type` = `camera`, `permission` = 1, `expireTime` = 0 な行が記録されている。
 
 ```sql
 SELECT * FROM moz_perms WHERE type = 'camera'
@@ -20,7 +20,7 @@ SQLite の CLIインターフェース sqlite3(1) を用いて `permissions.sqli
 
 ### カメラを使用許可する場合の例
 
-type に "camera" を指定して moz_perms テーブルにレーコードを追加します。
+type に "camera" を指定して moz_perms テーブルにレコードを追加します。
 
 以下のコマンドは、例として https://mozilla.github.io の使用許可設定を追加しています。
 
@@ -33,7 +33,7 @@ SQL_END
 
 ### マイクを使用許可する場合の例
 
-type に "microphone" を指定して moz_perms テーブルにレーコードを追加します。
+type に "microphone" を指定して moz_perms テーブルにレコードを追加します。
 
 以下のコマンドは、例として https://mozilla.github.io の使用許可設定を追加しています。
 
@@ -46,7 +46,7 @@ SQL_END
 
 ### Firefox ブラウザービルドを使って許可設定を保存する
 
-Firefox ブラウザービルドで許可したいサイトにアクセスして許可確認ダイアログを出し、そこで設定を保存する形で許可をすると、ユーザプロファイルの `permissions.sqlite` にその許可設定が保存されます。Firefox ブラウザービルドを終了後、Amethyst ビルドを同じプロファイルで起動すれば許可設定がされている状態となり、同じドメインで利用可能になります。
+Firefox ブラウザービルドで許可したいサイトにアクセスして許可確認ダイアログを出し、そこで設定を保存する形で許可をすると、ユーザープロファイルの `permissions.sqlite` にその許可設定が保存されます。Firefox ブラウザービルドを終了後、Amethyst ビルドを同じプロファイルで起動すれば許可設定がされている状態となり、同じドメインで利用可能になります。
 
 ## サイトのパーミッション付与
 Firefox ブラウザであれば許可確認ダイアログで次回以降確認しないチェックを入れて許可をすればそのドメインでは次から確認されない。但し、カメラのデバイス ID を指定していないコードの場合、検出されるデバイスリストの最初のものを使おうとしてエラーとなるため、接続するデバイスの ID を constraints で指定して getUserMedia を使うコードを書く必要がある。
