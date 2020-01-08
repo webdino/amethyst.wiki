@@ -1,7 +1,7 @@
 # Amethyst でのリモートデバッグ
 
 ## ボード側での事前準備
-コンソールから `firefox about:config` のように起動して内部設定編集画面を開くか、プロファイルディレクトリ (`/home/root/.renesas/webviewer/xxxxxxxx.default/` など) の `prefs.js` をエディタで開いて次の設定値を書き込んでください。
+コンソールから `firefox about:config` のように起動して高度な設定画面を開くか、[プロファイルディレクトリ](https://support.mozilla.org/ja/kb/profiles-where-firefox-stores-user-data) (`/home/root/.renesas/webviewer/xxxxxxxx.default/` など) の `prefs.js` をエディタで開いて次の設定値を書き込んでください。
 
 ```
 // ネットワーク越しのリモートデバッグを許可
@@ -25,7 +25,7 @@ user_pref("devtools.debugger.prompt-connection", false);
 - デバッグ用のプロファイルを作成する
   - [Firefox のプロファイルマネージャ](https://support.mozilla.org/ja/kb/profile-manager-create-and-remove-firefox-profiles) でデバッグ専用プロファイルを作成する (fx68 など適当に区別しやすい名前を付ける)
 - 自動更新を行わないユーザ設定を追加する
-  - ユーザ設定は[プロファイルディレクトリ](https://support.mozilla.org/ja/kb/profiles-where-firefox-stores-user-data) 配下の `prefs.js` ファイル (Linux であれば `~/.mozilla/Profiles/xxxxxxxx.yyyyyy/prefs.js`) に設定します
+  - ユーザ設定は[プロファイルディレクトリ](https://support.mozilla.org/ja/kb/profiles-where-firefox-stores-user-data) 配下の `prefs.js` ファイル (Linux であれば `~/.mozilla/firefox/xxxxxxxx.fx68/prefs.js` など) に設定します
   - `prefs.js` の末尾に次の行を追加してください: `user_pref("app.update.auto", false);`
   - この設定は設定画面 (about:preferences) で「Firefox の更新動作」を「更新の確認は行うが、インストールするかを選択する」に変更することでも設定可能です。但し、起動後速やかに行わないと新しいバージョンの確認と自動ダウンロードが始まってしまうので注意してください (その場合はインストールし直し)
 - デバッグ用プロファイルで Firefox 68 ESR を起動する
