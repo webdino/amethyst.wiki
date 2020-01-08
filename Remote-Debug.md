@@ -15,15 +15,17 @@ user_pref("devtools.debugger.prompt-connection", false);
 プロファイルディレクトリのパス名にはブランディング名が含まれます。
 例えば、 `${HOME}/.renesas/webviewer/` は、通常の Firefox の `${HOME}/.mozilla/firefox/` に相当します。
 
-## PC 側での事前準備
-最新版 Firefox からでもリモートデバッグは可能だが、インスペクタなどいくつかの機能が動作しなくなるのでデバッグ対象とバージョンを合わせた Firefox を用意します (ここでは仮に Firefox 68 とします)。
+プロファイルディレクトリについて詳しくは [サポートサイトの記事](https://support.mozilla.org/ja/kb/profiles-where-firefox-stores-user-data) をご覧ください。
 
-- デバッグ対象と同じバージョンの Firefox を用意する
-  - 開発環境の OS に応じた Firefox 68 ESR を [FTP サーバ](https://ftp.mozilla.org/pub/firefox/releases/) からダウンロードする。ディレクトリ一覧の中で `68.4.0esr` のように、**末尾に `esr` が付いている最新バージョン**をダウンロードすること。 
+## PC 側での事前準備
+最新版 Firefox からでもリモートデバッグは可能だが、インスペクタなどいくつかの機能が動作しなくなるのでデバッグ対象とバージョンを合わせた Firefox ESR をセットアップします (ここでは仮に Firefox 68 ESR とします)。
+
+- Firefox ESR をインストール
+  - デバッグ対象と同じメジャーバージョンの Firefox ESR を [FTP サーバ](https://ftp.mozilla.org/pub/firefox/releases/) からダウンロードします。ディレクトリ一覧の中で `68.4.0esr` のように、**末尾に `esr` が付いている**ものをダウンロードしてください。
     - 例: Firefox 68.4.0esr: https://ftp.mozilla.org/pub/firefox/releases/68.4.0esr/ (利用時の最新版を選んでください)
-  - ダウンロードした Firefox ESR を**通常リリース版の Firefox とは別ディレクトリに**インストールする (デフォルト設定でインストールすると通常の最新バージョン用の Firefox と同じディレクトリに上書きインストールされる)
+  - ダウンロードした Firefox ESR を**通常リリース版の Firefox とは別ディレクトリに**インストールします (デフォルト設定でインストールすると通常の最新バージョン用の Firefox と同じディレクトリに上書きインストールされます)
 - デバッグ用のプロファイルを作成する
-  - [Firefox のプロファイルマネージャ](https://support.mozilla.org/ja/kb/profile-manager-create-and-remove-firefox-profiles) でデバッグ専用プロファイルを作成する (fx68 など適当に区別しやすい名前を付ける)
+  - [Firefox のプロファイルマネージャ](https://support.mozilla.org/ja/kb/profile-manager-create-and-remove-firefox-profiles) でデバッグ専用プロファイルを作成してください (fx68 など適当に区別しやすい名前を付けます)
 - 自動更新を行わないユーザ設定を追加する
   - ユーザ設定は[プロファイルディレクトリ](https://support.mozilla.org/ja/kb/profiles-where-firefox-stores-user-data) 配下の `prefs.js` ファイル (Linux であれば `~/.mozilla/firefox/xxxxxxxx.fx68/prefs.js` など) に設定します
   - `prefs.js` の末尾に次の行を追加してください: `user_pref("app.update.auto", false);`
