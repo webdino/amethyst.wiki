@@ -53,7 +53,7 @@ user_pref("devtools.debugger.prompt-connection", false);
 - お疲れ様！ 以降は PC の Firefox で普段デバッグしているときと同様にデバッグできます！
 
 ## メモ
-[設定で更新を停止するのは Firefox 63 で終了](https://bugzilla.mozilla.org/show_bug.cgi?id=1420514) するので [Firefox 62 以降で導入された](https://bugzilla.mozilla.org/show_bug.cgi?id=1460082) では [グループポリシーによる設定](https://www.clear-code.com/blog/2018/5/12.html) などで対応する必要があることに注意。
+[更新の確認まで停止する設定 (app.update.enabled) は Firefox 63 で廃止された](https://bugzilla.mozilla.org/show_bug.cgi?id=1420514) ため [Firefox 62 以降で導入された](https://bugzilla.mozilla.org/show_bug.cgi?id=1460082) [グループポリシーによる設定](https://www.clear-code.com/blog/2018/5/12.html) で対応する必要がある。一般には更新の確認まで止める必要はないため、自動インストールまで行わないよう設定する上記手順だけで十分です。
 
 ## リファレンス
 
