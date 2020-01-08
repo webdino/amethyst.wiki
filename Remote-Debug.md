@@ -56,7 +56,7 @@
   - [デスクトップ版 Firefox のデバッグを行う](https://developer.mozilla.org/ja/docs/Tools/Remote_Debugging/Debugging_Firefox_Desktop)
   - [iframe での作業](https://developer.mozilla.org/ja/docs/Tools/Working_with_iframes)
 - [Mozilla リリースビルド配付サーバ](https://ftp.mozilla.org/pub/firefox/releases/)
-  - [Firefox 68.1.0 ESR ビルド](https://ftp.mozilla.org/pub/firefox/releases/68.1.0esr/)
+  - [Firefox 68.1.0 ESR ビルド](https://ftp.mozilla.org/pub/firefox/releases/68.1.0esr/) - 末尾に `esr` と付いているものが ESR であることに注意
 - Firefox Support
   - [プロファイル](https://support.mozilla.org/ja/kb/profiles-where-firefox-stores-user-data)
   - [Firefox のプロファイルマネージャ](https://support.mozilla.org/ja/kb/profile-manager-create-and-remove-firefox-profiles)
