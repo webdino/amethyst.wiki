@@ -4,7 +4,7 @@ TL;DR - Amethyst で WebRTC を使うには Firefox ブラウザービルドを�
 
 Amethyst では Firefox 通常の UI を搭載しておらず、許可確認ダイアログなどの UI (ロケーションバーの一部として実装されているポップアップ表示のものなど) は使えない。典型的には Geolocation API や WebRTC など利用者の許可を確認して動作する API がそのままでは利用できないが、事前に特定のドメインに対しての許可 permission を設定しておくことでこれらの API も利用可能とできる。
 
-## Firefox のパーミッション管理
+## Firefox/WebViewer のパーミッション管理
 
 サイト毎の設定は API パーミッションや Cookie 設定などすべてプロファイルディレクトリ ( `/home/root/.renesas/webviewer/xxxxxxxx.default/` など) 配下の `permissions.sqlite` という SQLite3 DB に記録されている。この sqlite の `moz_perms` テーブルに許可設定を追記することで、Firefox は WebRTC などをユーザー確認無しで利用可能となる。例えば mozilla.github.io で WebRTC (getUserMedia) のビデオカメラ利用許可を記憶している場合は `type` = `camera`, `permission` = 1, `expireTime` = 0 な行が記録されている。
 
