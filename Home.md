@@ -22,6 +22,8 @@ Gecko (Firefox のブラウザエンジン) を組込環境で利用するには
 - `-private`
   - プライベートブラウジングモードで起動します。履歴などの情報を記録しないで利用したい場合に使えます。
 
+Gecko エンジンに対する環境変数での指定は Firefox ビルドと共通です。[RZ/G2 共通の Tips ページ](https://github.com/webdino/meta-browser/wiki/Tips-RZ-G2) などをご覧ください。 
+
 その他、[Tips ページ](Tips) も参考にしてください。
 
 ## 制限事項
