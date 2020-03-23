@@ -6,7 +6,7 @@ Amethyst では Firefox 通常の UI を搭載しておらず、許可確認ダ�
 
 ## Firefox/WebViewer のパーミッション管理
 
-サイト毎の設定は API パーミッションや Cookie 設定などすべてプロファイルディレクトリ ( `/home/root/.renesas/webviewer/xxxxxxxx.default/` など) 配下の `permissions.sqlite` という SQLite3 DB に記録されている。この sqlite の `moz_perms` テーブルに許可設定を追記することで、Firefox は WebRTC などをユーザー確認無しで利用可能となる。例えば mozilla.github.io で WebRTC (getUserMedia) のビデオカメラ利用許可を記憶している場合は `type` = `camera`, `permission` = 1, `expireTime` = 0 な行が記録されている。
+サイト毎の設定は API パーミッションや Cookie 設定などすべてプロファイルディレクトリ (`/home/root/.mozilla/firefox/xxxxxxxx.default/` や `/home/root/.renesas/webviewer/xxxxxxxx.default/` など) 配下の `permissions.sqlite` という SQLite3 DB に記録されている。この sqlite の `moz_perms` テーブルに許可設定を追記することで、Firefox は WebRTC などをユーザー確認無しで利用可能となる。例えば mozilla.github.io で WebRTC (getUserMedia) のビデオカメラ利用許可を記憶している場合は `type` = `camera`, `permission` = 1, `expireTime` = 0 な行が記録されている。
 
 ```sql
 SELECT * FROM moz_perms WHERE type = 'camera'
