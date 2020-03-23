@@ -1,13 +1,13 @@
-# 制限事項
-Amethyst (Web Viewer) ビルドの主な制限事項をまとめています。
+# WebViewer 制限事項
+WebViewer (Amethyst) ビルドの主な制限事項をまとめています。
 
 ## Gecko の制限事項
 Amethyst に限らない制限事項については Gecko Embedded Wiki のページを参照してください。
 
 - https://github.com/webdino/gecko-embedded/wiki/Limitations
 
-## Amethyst (Web Viewer) の設計上の制限事項 (仕様)
-Amethyst は Web Viewer でありブラウザーではないため、ブラウザーの実装としてサポートするような機能には対応しません。
+## WebViewer (Amethyst) の設計上の制限事項 (仕様)
+WebViewer は Web コンテンツのビューアでありブラウザーではないため、ブラウザーの実装としてサポートするような機能には対応しません。
 組込用途では無効化することも多い、利用者の個人情報・プライバシー情報の取得や送信を含め、Mozilla や Google のサーバーを利用する機能は無効化しています。
 
 - Firefox ブラウザーから削除されている UI やブラウザ機能の例
@@ -40,7 +40,7 @@ Amethyst は Web Viewer でありブラウザーではないため、ブラウ�
   - 警告や確認ダイアログをネイティブダイアログではなくメインウィンドウ上のオーバーレイなどとして実装すれば利用可能となるが、現時点では未対応
 
 
-## Amethyst (Web Viewer) 限定の不具合または既知の問題 (解消予定)
+## WebViewer (Amethyst) 限定の不具合または既知の問題 (解消予定)
 現時点のビルドでは以下の制限があるが、これらについては解消できるよう開発していく方向で調整中。
 
 - 未解決の既知の問題はありません
