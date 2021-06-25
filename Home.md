@@ -46,7 +46,7 @@ Yocto でビルドする場合のレシピは [webdino/meta-browser](https://git
 
 - [RZ/G2 向けにビルドする手順](https://github.com/webdino/meta-browser/wiki/Build-RZ-G2)
 - [Gecko 68 用レシピ](https://github.com/webdino/meta-browser/tree/gem-firefox-68.0.0esr/dynamic-layers/rust-layer/recipes-browser/firefox)
-- [Gecko 78 用レシピ (準備中)](https://github.com/webdino/meta-browser/tree/firefox-78-wip/dynamic-layers/rust-layer/recipes-browser/firefox)
+- [Gecko 78 用レシピ](https://github.com/webdino/meta-browser/tree/firefox-78-wip/dynamic-layers/rust-layer/recipes-browser/firefox)
 
 ## Test
 
