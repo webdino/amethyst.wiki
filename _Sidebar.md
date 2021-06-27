@@ -1,6 +1,0 @@
-* [home](https://github.com/webdino/amethyst/wiki)
-* [Limitations](https://github.com/webdino/amethyst/wiki/Limitations)
-* [WebRTC](https://github.com/webdino/amethyst/wiki/WebRTC)
-* [Tips](https://github.com/webdino/amethyst/wiki/Tips)
-  * [Remote-Debug](https://github.com/webdino/amethyst/wiki/Remote-Debug)
-  * [Keyboard-shortcut](https://github.com/webdino/amethyst/wiki/Keyboard-shortcut)
