@@ -1,22 +1,22 @@
 # Amethyst でのリモートデバッグ
 
 ## PC 側での事前準備
-最新版 Firefox からでもリモートデバッグは可能だが、インスペクタなどいくつかの機能が動作しなくなるのでデバッグ対象とバージョンを合わせた Firefox ESR をセットアップします (ここでは仮に Firefox 68 ESR とします)。
+最新版 Firefox からでもリモートデバッグは可能だが、インスペクタなどいくつかの機能が動作しなくなるのでデバッグ対象とバージョンを合わせた Firefox ESR をセットアップします (ここでは仮に Firefox 78 ESR とします)。
 
 - Firefox ESR をインストール
-  - デバッグ対象と同じメジャーバージョンの Firefox ESR を [FTP サーバ](https://ftp.mozilla.org/pub/firefox/releases/) からダウンロードします。ディレクトリ一覧の中で `68.4.0esr` のように、**末尾に `esr` が付いている**ものをダウンロードしてください。
-    - 例: Firefox 68.4.0esr: https://ftp.mozilla.org/pub/firefox/releases/68.4.0esr/ (利用時の最新版を選んでください)
+  - デバッグ対象と同じメジャーバージョンの Firefox ESR を [FTP サーバ](https://ftp.mozilla.org/pub/firefox/releases/) からダウンロードします。ディレクトリ一覧の中で `78.10.0esr` のように、**末尾に `esr` が付いている**ものをダウンロードしてください。
+    - 例: Firefox 78.10.0esr: https://ftp.mozilla.org/pub/firefox/releases/78.10.0esr/ (利用時の最新版を選んでください)
   - ダウンロードした Firefox ESR を**通常リリース版の Firefox とは別ディレクトリに**インストールします (デフォルト設定でインストールすると通常の最新バージョン用の Firefox と同じディレクトリに上書きインストールされます)
 - デバッグ用のプロファイルを作成する
-  - [Firefox のプロファイルマネージャ](https://support.mozilla.org/ja/kb/profile-manager-create-and-remove-firefox-profiles) でデバッグ専用プロファイルを作成してください (fx68 など適当に区別しやすい名前を付けます)
+  - [Firefox のプロファイルマネージャ](https://support.mozilla.org/ja/kb/profile-manager-create-and-remove-firefox-profiles) でデバッグ専用プロファイルを作成してください (fx78 など適当に区別しやすい名前を付けます)
 - **自動更新を行わない設定にする**
-  - ユーザ設定は[プロファイルディレクトリ](https://support.mozilla.org/ja/kb/profiles-where-firefox-stores-user-data) 配下の `prefs.js` ファイル (Linux であれば `~/.mozilla/firefox/xxxxxxxx.fx68/prefs.js` など) に設定します
+  - ユーザ設定は[プロファイルディレクトリ](https://support.mozilla.org/ja/kb/profiles-where-firefox-stores-user-data) 配下の `prefs.js` ファイル (Linux であれば `~/.mozilla/firefox/xxxxxxxx.fx78/prefs.js` など) に設定します
   - `prefs.js` の末尾に次の行を追加してください: `user_pref("app.update.auto", false);`
   - この設定は設定画面 (about:preferences) で「Firefox の更新動作」を「更新の確認は行うが、インストールするかを選択する」に変更したり about:config から設定しても同じです。但し、起動後速やかに行わないと新しいバージョンの確認と自動ダウンロードが始まってしまうので注意してください (その場合インストールし直しです)
-- デバッグ用プロファイルで Firefox 68 ESR を起動する
-  - [プロファイルマネージャ](https://support.mozilla.org/ja/kb/profile-manager-create-and-remove-firefox-profiles) を起動するか、コマンドライン引数でプロファイル名まで指定してデバッグ専用プロファイルで Firefox 68 ESR を起動する
+- デバッグ用プロファイルで Firefox 78 ESR を起動する
+  - [プロファイルマネージャ](https://support.mozilla.org/ja/kb/profile-manager-create-and-remove-firefox-profiles) を起動するか、コマンドライン引数でプロファイル名まで指定してデバッグ専用プロファイルで Firefox 78 ESR を起動する
 - リモートデバッグを有効にします
-  - `F12` キーで開発ツールを表示、右上の歯車アイコンで設定画面を表示、右下の「リモートデバッガーを有効化」をオンにする
+  - `F12` キーで開発ツールを表示、右上の「･･･」から設定を開き、右下の詳細設定「リモートデバッガーを有効化」をオンにする
   - あるいは高度な設定画面 (about:config) を開いて `devtools.debugger.remote-enabled` を true にする
   - 「ウェブ開発」メニューの下に「接続...」が追加されることを確認できたら準備完了です
 
@@ -39,7 +39,7 @@
   - ウィンドウが開く前にコンソールに `Started debugger server on 6000` と表示されます
   - このメッセージが表示されない場合は `prefs.js` の設定やコマンドライン引数を再確認してください
   - URL を指定して開きたい場合は `firefox http://example.jp/ --start-debugger-server` のようにコマンドラインで URL を指定してください
-- PC 側の Firefox 68 をデバッグ用プロファイルで起動し、「ウェブ開発」 ⇒ 「接続...」メニューを開く
+- PC 側の Firefox 78 をデバッグ用プロファイルで起動し、「ウェブ開発」 ⇒ 「接続...」メニューを開く
   - 「ホスト」に実機の IP アドレスを、「ポート」には `6000` (デフォルト) を設定して「接続」ボタンをクリック
 - 「利用可能なリモートのプロセス」の「メインプロセス」を選択して接続
 - コンソールタブを選択し、「出力を絞り込み」バーや「永続ログ」ボタンが表示されることを確認
