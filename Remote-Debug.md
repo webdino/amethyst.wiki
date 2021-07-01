@@ -68,7 +68,8 @@
 ## リファレンス
 
 - MDN web docs
-  - [デスクトップ版 Firefox のデバッグを行う](https://developer.mozilla.org/ja/docs/Tools/Remote_Debugging/Debugging_Firefox_Desktop)
+  - [デスクトップ版 Firefox のデバッグを行う 78](https://developer.mozilla.org/en-US/docs/Tools/about:debugging)
+  - [デスクトップ版 Firefox のデバッグを行う 68](https://developer.mozilla.org/ja/docs/Tools/Remote_Debugging/Debugging_Firefox_Desktop)
   - [iframe での作業](https://developer.mozilla.org/ja/docs/Tools/Working_with_iframes)
 - [Mozilla リリースビルド配付サーバ](https://ftp.mozilla.org/pub/firefox/releases/)
   - [Firefox 68.1.0 ESR ビルド](https://ftp.mozilla.org/pub/firefox/releases/68.1.0esr/) - 末尾に `esr` と付いているものが ESR であることに注意
