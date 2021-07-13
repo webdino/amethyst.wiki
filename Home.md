@@ -59,3 +59,9 @@ https://github.com/webdino/gecko-embedded/wiki/QA
 Firefox が自動的にインターネット接続する処理についてはサポート記事を参照:
 
 https://support.mozilla.org/ja/kb/how-stop-firefox-making-automatic-connections
+
+## お問い合わせ
+
+本リポジトリの Web Viewer に関する不明点やご質問などは WebDINO Japan のお問い合わせフォームをご利用ください:
+
+https://www.webdino.org/contact/
