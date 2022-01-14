@@ -62,6 +62,5 @@ https://support.mozilla.org/ja/kb/how-stop-firefox-making-automatic-connections
 
 ## お問い合わせ
 
-Web Viewer に関する不明点やご質問・ご相談などは WebDINO Japan のフォームをご利用ください:
-
-https://www.webdino.org/contact/
+Web Viewer に関するご質問、バグ報告、ご提案などは [issues](https://github.com/webdino/amethyst/issues) をご利用ください。
+サポートやカスタマイズなどのお問い合わせについては [WebDINO Japan のフォーム](https://www.webdino.org/contact/) をご利用ください。
