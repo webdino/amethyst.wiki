@@ -41,7 +41,7 @@ Amethyst ビルドでは原則として同じバージョンの Firefox ビル�
 Amethyst ビルドで直接開発や検証を行いたい場合も、開発ツールなどのメニューが用意されていないため操作手順の違いはありますが、基本的には Firefox ビルドと同じ開発をして頂くことが可能です。
 
 - リモートデバッグで開発を行う手順は [リモートデバッグページ](Remote-Debug) を参照してください。
-- Web コンテンツからシステムのコンソール(ターミナル)にメッセージを出力するには [window.dump()](https://developer.mozilla.org/docs/Web/API/Window/dump) をご利用ください。
+- Web コンテンツからシステムのコンソール(ターミナル)にメッセージを出力するには [window.dump()](https://developer.mozilla.org/docs/Web/API/Window/dump) をご利用ください (実行ファイル名は `firefox` を `webviewer` と読み替えてください)。
 
 ## How to Build
 
