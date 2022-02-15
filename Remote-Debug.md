@@ -1,5 +1,8 @@
 # Amethyst でのリモートデバッグ
 
+このページでは、デスクトップやスマートフォンの Firefox ビルドと同様に、Amethyst ビルドのリモートでバックを行う為の手順を説明します。
+基本的な仕組み・流れは [デスクトップ版の Firefox のリモートデバッグ](https://developer.mozilla.org/docs/Tools/Remote_Debugging/Debugging_Firefox_Desktop) と同じで、デバッガーサーバー側が Firefox ビルドではなく Amethyst ビルドになっているだけの違いです。
+
 ## PC 側での事前準備
 最新版 Firefox からでもリモートデバッグは可能だが、インスペクタなどいくつかの機能が動作しなくなるのでデバッグ対象とバージョンを合わせた Firefox ESR をセットアップします (ここでは仮に Firefox 78 ESR とします)。
 
