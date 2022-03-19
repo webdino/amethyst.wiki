@@ -47,7 +47,7 @@ Amethyst ビルドで直接開発や検証を行いたい場合も、開発ツ�
 
 Amethyst のパッチ適用手順は本リポジトリの README.md を参照してください。パッチの適用が出来たら、あとは Firefox と同様にビルドするだけです。
 
-Yocto でビルドする場合のレシピは [webdino/meta-browser](https://github.com/webdino/meta-browser/) に含まれています。
+Yocto でビルドする場合のレシピは [webdino/meta-browser](https://github.com/webdino/meta-browser/) (の各ブランチ) に含めています。
 
 - [RZ/G2 向けにビルドする手順](https://github.com/webdino/meta-browser/wiki/Build-RZ-G2)
 - [Gecko 68 用レシピ](https://github.com/webdino/meta-browser/tree/gem-firefox-68.0.0esr/dynamic-layers/rust-layer/recipes-browser/firefox)
