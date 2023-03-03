@@ -27,7 +27,7 @@ WebViewer は Web コンテンツのビューアでありブラウザーでは�
   - Presentation API はサポートしない (動作する可能性はあるが検証・保証しない)
 - フルスクリーン固定の単一ウィンドウビルドであることによる制限
   - ネイティブの別ウィンドウを伴う機能はサポートしない: ファイルピッカー `<input type=file>`、カラーピッカー `<input type=color>`、日付ピッカー `<input type=date>`、ファイルダウンロードダイアログ (Content-Type が HTML/TXT/JSON などブラウザが直接描画するもの以外を開く操作) などは背面に隠れると操作不能になる
-  - 詳しくは [Gecko の制限事項](https://github.com/webdino/gecko-embedded/wiki/Limitations) ページでの説明を参照
+  - Firefox ビルドではフルスクリーン固定で使う場合/バージョン以外は該当しないが、[Gecko の制限事項](https://github.com/webdino/gecko-embedded/wiki/Limitations) ページでの説明も参考に
 
 ## WebViewer の実装上の制限事項
 ブラウザーでなければサポートできないものではないが、現在の Gecko/Firefox の設計や制限事項に起因して、現時点での WebViewer で制限事項としているものや、Firefox とは異なる挙動になっているもの。
